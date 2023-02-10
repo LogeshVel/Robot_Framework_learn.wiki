@@ -37,8 +37,15 @@ Example
 ![image](https://user-images.githubusercontent.com/69865283/217706873-6bb579c7-1676-4732-a7f3-689288aafa5f.png)
 
 
+# List
 
+While creating the list we need to give ```@{listVar}``` but while using the list variable then ```${listVar}```
 
+its not in that way but still we could use that interchangably. But when we use ```@``` then the elements of the list can be passed as an arguments for the keywords. For example if a keyword expects 3 arguments then i have to provide 3 values with the tab indentation but what if i have my 3 values in a list and i need to unpack and send to the that keyword as an individual arguments at this time i can use the ```@{listvar}``` which will unpack the list elements and pass to the keyword as an argument.
+
+But the ```${listvar}``` is treated as an one argument as a whole (it won't unpack the list elements)
+
+![image](https://user-images.githubusercontent.com/69865283/217982882-a2c18485-214f-40c4-91b8-14e75b2ce342.png)
 
 
 
