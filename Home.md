@@ -47,6 +47,15 @@ But the ```${listvar}``` is treated as an one argument as a whole (it won't unpa
 
 ![image](https://user-images.githubusercontent.com/69865283/217982882-a2c18485-214f-40c4-91b8-14e75b2ce342.png)
 
+# Switch Window
+
+![image](https://user-images.githubusercontent.com/69865283/218241036-932b07d7-849b-420b-9e76-e37c944ab47f.png)
+
+![image](https://user-images.githubusercontent.com/69865283/218241054-ec135a88-1bd4-4ea4-8c3e-270e35a8b8fa.png)
+
+
+
+
 
 
 
