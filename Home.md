@@ -10,6 +10,8 @@ File extension should be **.robot**
 
 It is mainly the acceptance testing framework. It only has the business keywords not the actual implementation of the code.
 
+# Sections in Robot file
+
 ![image](https://user-images.githubusercontent.com/69865283/217698449-a08e258d-cfbe-4a94-811a-4a9708d7e609.png)
 
 Example
@@ -18,6 +20,9 @@ Example
 
 ![image](https://user-images.githubusercontent.com/69865283/217698910-29e4cd15-c3ef-4526-903d-bf70a8660053.png)
 
+# Links
+
+[User Guide](https://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html)
 
 [All libraries for the Robot Framework](https://robotframework.org/#resources)
 
