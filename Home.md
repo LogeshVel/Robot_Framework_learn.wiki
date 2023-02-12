@@ -156,6 +156,63 @@ verify error message is correct
    Element Text Should Be       ${Error_Message_Login}      Incorrect username/password.
 ```
 
+### Test template - data from external file
+
+```robot
+*** Settings ***
+Documentation   To validate the Login form
+Library     SeleniumLibrary
+Library     DataDriver      file=resources/data.csv     encoding=utf_8
+Test Teardown   Close Browser
+Test Template   Validate UnSuccesful Login
+
+
+*** Variables ***
+${Error_Message_Login}      css:.alert-danger
+
+
+# certain rules to load the data from extral file
+# Testcase section need to have the default value for all the variables (incase failed to load the external file default value will be used)
+# In the csv file the coulmn header needs to be in the format of
+# *** Test Cases ***,${variable1},${variable2}
+# make sure not to have any trailing or leading spaces
+# And the values for the *** Test Cases *** column is optional, if not provided the testcase name from the *** Test Cases *** section of robot file will be used
+
+
+*** Test Cases ***
+Login with user ${username} and password ${password}        xyc     123456
+
+
+*** Keywords ***
+Validate UnSuccesful Login
+    [Arguments]     ${username}     ${password}
+    open the browser with the Mortgage payment url
+    Fill the login Form    ${username}      ${password}
+    wait until it checks and display error message
+    verify error message is correct
+
+open the browser with the Mortgage payment url
+    Create Webdriver    Chrome  executable_path=/Users/rahulshetty/Documents/chromedriver
+    Go To   https://rahulshettyacademy.com/loginpagePractise/
+
+Fill the login Form
+    [arguments]     ${username}     ${password}
+    Input Text          id:username     ${username}
+    Input Password      id:password     ${password}
+    Click Button        signInBtn
+
+wait until it checks and display error message
+    Wait Until Element Is Visible       ${Error_Message_Login}
+
+verify error message is correct
+   ${result}=   Get Text    ${Error_Message_Login}
+   Should Be Equal As Strings     ${result}     Incorrect username/password.
+   Element Text Should Be       ${Error_Message_Login}      Incorrect username/password.
+```
+
+resources/data.csv
+![image](https://user-images.githubusercontent.com/69865283/218299766-07294e97-04de-4da8-bc03-41ed52d21427.png)
+
 
 # List
 
