@@ -48,7 +48,8 @@ Example
 Documentation   To validate the Login form
 Library     SeleniumLibrary
 Test Teardown   Close Browser 
-# this will happen for every testcase in the testcase section. Also we have 'Test Setup' keyword to add in the settings section used as the test setup for every testcase.
+# this will happen for every testcase in the testcase section. 
+# Also we have 'Test Setup' keyword to add in the settings section used as the test setup for every testcase.
 
 
 *** Variables ***
