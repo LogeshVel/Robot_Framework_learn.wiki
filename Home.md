@@ -47,7 +47,7 @@ Example
 *** Settings ***
 Documentation   To validate the Login form
 Library     SeleniumLibrary
-Test Teardown   Close Browser
+Test Teardown   Close Browser # this will happen for every testcase in the testcase section. Also we have 'Test Setup' keyword to add in the settings section used as the test setup for every testcase.
 
 
 *** Variables ***
@@ -78,6 +78,29 @@ verify error message is correct
    ${result}=   Get Text    ${Error_Message_Login}
    Should Be Equal As Strings     ${result}     Incorrect username/password.
    Element Text Should Be       ${Error_Message_Login}      Incorrect username/password.
+```
+
+## arguments for the keywords
+
+```robot
+
+*** Settings ***
+Documentation   To validate the Login form
+Library     SeleniumLibrary
+Library     Collections
+
+
+*** Test Cases ***
+Validate Cards display in the Shopping Page
+    Fill the login Form     ${user_name}    ${valid_password}
+
+*** Keywords ***
+
+Fill the login Form
+    [arguments]     ${username}     ${password}
+    Input Text          id:username     ${username}
+    Input Password      id:password     ${password}
+    Click Button        signInBtn
 ```
 
 
